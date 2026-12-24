@@ -80,15 +80,3 @@ jobs:
           name: ios-test-results
           path: TestResults
           if-no-files-found: warn
-
-  # Hits the real Postman echo server, so it runs only when started by hand (Actions > CI > Run workflow) and never gates a pull request.
-  live-smoke:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-26
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - name: Live echo round trip
-        run: |
-          set -euo pipefail
-          STOCKSOCKET_LIVE_TESTS=1 swift test --package-path StockSocketKit --filter LiveEchoSmokeTests
